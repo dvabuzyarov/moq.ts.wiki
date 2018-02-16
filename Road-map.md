@@ -3,12 +3,13 @@ Welcome to the moq.ts wiki!
 * Ability to play a setup for provided time and after that it would discarded.
 ```typescript
 .setup(instance => instance.some())
-.play(1)
+.play(PlayTimes.Once())
 .returns(true)
 
 instance.some() //returns true
 instance.some() //the setup is not defined and the call result is not defined as result
 ```
+Implemented as 2.6.0.
 
 * Sequence support
 ```typescript
