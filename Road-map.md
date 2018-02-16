@@ -1,6 +1,7 @@
 Welcome to the moq.ts wiki!
 
-* Ability to play a setup for provided time and after that it would discarded.
+* Ability to play a setup for provided time and after that it would discarded. 
+Implemented as 2.6.0.
 ```typescript
 .setup(instance => instance.some())
 .play(PlayTimes.Once())
@@ -9,7 +10,6 @@ Welcome to the moq.ts wiki!
 instance.some() //returns true
 instance.some() //the setup is not defined and the call result is not defined as result
 ```
-Implemented as 2.6.0.
 
 * Sequence support
 ```typescript
@@ -28,4 +28,3 @@ mock1.object().some();
 mock2.object().some();
 sequence.verify(Times.once()); //ok
 ```
-
