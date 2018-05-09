@@ -35,3 +35,16 @@ mock2.insequence(sequence2, instance => instance.some());
 mock1.insequence(sequence2, instance => instance.some());
 sequence2.verify(); //fail
 ```
+
+* Match rest parameters
+```typescript
+    interface IFoo {
+      bar(...p: any[]): void;
+    }
+    
+    const fooMock = new Mock<IFoo>()
+      .setup(instance => instance.bar(It.IsAnyRestParameters()))
+      .callback((...args) => console.log(args));
+
+    fooMock.object().bar(1, 2, 3); // logs [1, 2, 3]
+```
