@@ -24,6 +24,7 @@ resolve<angular.IHttpService>($injections.angular.$httpService)
 ```
 
 * How to match rest parameters?
+
 In case is you have a function that accepts rest parameters and you need to match all call on the function you can do it like this:
 
 ```typescript
