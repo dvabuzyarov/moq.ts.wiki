@@ -1,6 +1,6 @@
 The idea is to make a general setup that will throw an exception. So when you access to a property or method it will throw the exception.
 But if you make another setup it will override the previous one. So you should get desired behavior.
-
+```typescript
 export interface IDummy {
     property: string;
     method(value: number): string;
@@ -19,6 +19,7 @@ describe("the latest more specific setup does not override the previous one", ()
         expect(actual).toBeUndefined();
     });
 });
+```
 
 you can create an internal class
 export class MyMock<T> extends Mock<T> {
