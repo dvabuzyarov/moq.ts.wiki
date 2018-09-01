@@ -22,6 +22,8 @@ describe("the latest more specific setup does not override the previous one", ()
 ```
 
 you can create an internal class
+
+```typescript
 export class MyMock<T> extends Mock<T> {
   constructor(name?: string) {
     super(name);
@@ -29,5 +31,6 @@ export class MyMock<T> extends Mock<T> {
       .throws(new Error("setup is missed"));
   }
 }
+```
 and use it stead of mine.
 This approach would work with v2.7.0
