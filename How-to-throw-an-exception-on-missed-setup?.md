@@ -6,8 +6,8 @@ export interface IDummy {
     method(value: number): string;
 }
 
-describe("the latest more specific setup does not override the previous one", () => {
-    it("the bug", () => {
+describe("the bug: the latest more specific setup does not override the previous one", () => {
+    it("reproduce the bug", () => {
         const mock = new Mock<IDummy>();
         mock
             .setup(instance => It.Is((expression: ExpectedGetPropertyExpression) => true))
@@ -32,5 +32,5 @@ export class MyMock<T> extends Mock<T> {
   }
 }
 ```
-and use it stead of mine.
+and use it instead of new Mock().
 This approach would work with v2.7.0
