@@ -24,9 +24,10 @@ const mock2 = new Mock()
 mock1.object().some();
 mock2.object().some();
 
-const sequence = new Sequence();
-mock1.insequence(sequence, instance => instance.some());
-mock2.insequence(sequence, instance => instance.some());
+//preferred way to implement 
+const sequence = new Sequence()
+.insequence(mock1, instance => instance.some())
+.insequence(sequence, instance => instance.some());
 sequence.verify(Times.Once()); //ok
 sequence.verify(Times.Newer()); //fail
 
