@@ -28,4 +28,4 @@ it("Returns a spy function", () => {
     });
 ```
 
-You can find more tests for this configuration in [loose.spec.ts](https://github.com/dvabuzyarov/moq.ts/tree/master/tests.integration/loose.spec.ts)
+You can find more tests for this configuration in [loose.spec.ts](https://github.com/dvabuzyarov/moq.ts/blob/master/projects/moq/src/integration.specs/loose.spec.ts)
