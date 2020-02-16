@@ -21,20 +21,20 @@ const mock2 = new Mock()
 .setup(instance => instance.some())
 .returns(true);
 
-mock1.object().some();
-mock2.object().some();
-
 //preferred way to implement 
 const sequence = new Sequence()
 .insequence(mock1, instance => instance.some())
 .insequence(sequence, instance => instance.some());
-//act
-sequence.verify(Times.Once()); //ok
-sequence.verify(Times.Newer()); //fail
 
 const sequence2 = new Sequence();
 mock2.insequence(sequence2, instance => instance.some());
 mock1.insequence(sequence2, instance => instance.some());
-//act
+
+mock1.object().some();
+mock2.object().some();
+
+sequence.verify(Times.Once()); //ok
+sequence.verify(Times.Newer()); //fail
+
 sequence2.verify(); //fail
 ```
